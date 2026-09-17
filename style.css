@@ -1,0 +1,23 @@
+:root {
+    --heading-font: "Red Hat Display", sans-serif;
+    --main-font: "Red Hat Text", sans-serif;
+}
+
+h1 {
+    /*noinspection CssNoGenericFontName*/
+    font-family: var(--heading-font);
+}
+
+body {
+    /*noinspection CssNoGenericFontName*/
+    font-family: var(--main-font);
+}
+
+#search-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.modal.hidden {
+    display: none;
+}
