@@ -5,10 +5,10 @@ class Video {
         this.status = "";
         this.length = "";
         this.kalturaID = "";
-        this.notes = "";
         this.courseCode = [];
         this.department = "";
         this.designer = "";
+        this.notes = "";
 
         //Video Dates
         this.requestDate = new Date();
