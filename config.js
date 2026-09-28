@@ -1,6 +1,7 @@
 class Video {
     constructor(title = "") {
         //Basic Metadata
+        this.id = "";
         this.title = title;
         this.status = "";
         this.length = "";
