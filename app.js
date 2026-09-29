@@ -1,4 +1,4 @@
-import { supabase } from "./client";
+import { supabase } from "/client.js";
 
 const googleLoginButton = document.getElementById("google-login");
 
