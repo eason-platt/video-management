@@ -1,4 +1,4 @@
-import { supabase } from "/client.js";
+import { supabase } from "./client.js";
 
 const googleLoginButton = document.getElementById("google-login");
 
@@ -6,7 +6,7 @@ googleLoginButton.addEventListener("click", async () => {
     const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: `${window.location.origin}/auth/callback`,
+            redirectTo: `${window.location.origin}/VideoManagement/index.html`,
             queryParams: {
                 hd: 'byui.edu'
             }
