@@ -7,7 +7,7 @@ if (googleLoginButton) {
         const { data, error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
-                redirectTo: `${window.location.origin}/VideoManagement/index.html`,
+                redirectTo: new URL("./index.html", window.location.href).href,
                 queryParams: {
                     hd: 'byui.edu'
                 }
@@ -22,12 +22,12 @@ if (googleLoginButton) {
 
         console.log(data);
     })
-}
+} else {
+    const {
+        data: { user }
+    } = await supabase.auth.getUser();
 
-const {
-    data: { user }
-} = await supabase.auth.getUser();
-
-if (!user) {
-    window.location.href = "./auth.html";
+    if (!user) {
+        window.location.href = "./auth.html";
+    }
 }
