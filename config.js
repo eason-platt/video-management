@@ -1,44 +1,46 @@
-class Video {
-    constructor(title = "") {
+export class Video {
+    constructor(values = {}) {
         //Basic Metadata
-        this.id = "";
-        this.title = title;
-        this.status = "";
-        this.length = "";
-        this.kalturaID = "";
-        this.courseCode = [];
-        this.department = "";
-        this.designer = "";
-        this.notes = "";
+        this.id = values.id ?? "";
+        this.title = values.title ?? "";
+        this.status = values.status ?? "";
+        this.length = values.length ?? "";
+        this.kalturaID = values.kalturaID ?? "";
+        this.courseCode = values.courseCode ?? [];
+        this.department = values.department ?? "";
+        this.designer = values.designer ?? "";
+        this.notes = values.notes ?? "";
 
         //Video Dates
-        this.requestDate = new Date();
-        this.captionsCompleteDate = "";
-        this.completeDate = "";
+        this.requestDate = values.requestDate
+            ? new Date(values.requestDate)
+            : new Date();
+        this.captionsCompleteDate = values.captionsCompleteDate ?? "";
+        this.completeDate = values.completeDate ?? "";
 
         //Links
-        this.originalLink = "";
-        this.canvasLink = "";
-        this.kalturaLink = "";
-        this.embedCode = "";
-        this.transcriptEditLink = "";
-        this.transcriptPublishLink = "";
+        this.originalLink = values.originalLink ?? null;
+        this.canvasLink = values.canvasLink ?? null;
+        this.kalturaLink = values.kalturaLink ?? null;
+        this.embedCode = values.embedCode ?? null;
+        this.transcriptEditLink = values.transcriptEditLink ?? null;
+        this.transcriptPublishLink = values.transcriptPublishLink ?? null;
 
         //User Assignments
-        this.kalturaSpecialist = "";
-        this.embedSpecialist = "";
-        this.transcriptionist = "";
-        this.fileCreator = "";
-        this.captionSpecialist = "";
+        this.kalturaSpecialist = values.kalturaSpecialist ?? "";
+        this.embedSpecialist = values.embedSpecialist ?? "";
+        this.transcriptionist = values.transcriptionist ?? "";
+        this.fileCreator = values.fileCreator ?? "";
+        this.captionSpecialist = values.captionSpecialist ?? "";
 
         //Milestones
-        this.videoInCourse = false;
-        this.transcriptCreated = false;
-        this.transcriptInCorrectFolder = false;
-        this.transcriptInCourse = false;
+        this.videoInCourse = values.videoInCourse ?? false;
+        this.transcriptCreated = values.transcriptCreated ?? false;
+        this.transcriptInCorrectFolder = values.transcriptInCorrectFolder ?? false;
+        this.transcriptInCourse = values.transcriptInCourse ?? false;
 
         //Problem Information
-        this.problemType = "";
+        this.problemType = values.problemType ?? "";
     }
 
     genEmbedCode() {
