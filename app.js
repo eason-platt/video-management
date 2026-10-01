@@ -80,15 +80,15 @@ function displayResults(videos) {
 
     for (let video of videos) {
         appendToGrid(`
-            <div class="resultContainer">
+            <button class="resultContainer">
                 <h1>${video.title}</h1>
                 <div class="metadata">
-                     <h2>${video.courseCode}</h2>
-                     <h2>${video.status}</h2>
-                     <h2>${video.kalturaID}</h2>
-                     <h2>${video.department}</h2>
+                     <p>${video.courseCode}</p>
+                     <p>${video.status}</p>
+                     <p>${video.kalturaID}</p>
+                     <p>${video.department}</p>
                 </div>
-            </div>`);
+            </button>`);
     }
 }
 

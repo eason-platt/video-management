@@ -13,14 +13,42 @@ body {
     font-family: var(--main-font);
 }
 
+header {
+    display: flex;
+    justify-content: center;
+}
+
 #results {
+    margin: 0 auto;
+    max-width: 93rem;
     display: grid;
     grid-template-columns: 1fr;
+    gap: 10px 10px;
 }
 
 #search-buttons {
     display: flex;
     gap: 20px;
+    justify-content: center;
+}
+
+.resultContainer {
+    border: 1px solid black;
+    border-radius: 7px;
+    padding: 10px
+}
+
+.resultContainer h2 {
+    font-size: 1rem;
+}
+
+.resultContainer h1 {
+    font-size: 1.5rem;
+}
+
+.metadata {
+    display: flex;
+    gap: 5px;
 }
 
 .modal.hidden {
