@@ -73,19 +73,16 @@ searchbar.addEventListener("submit", event => {
 
 async function searchVideos() {
     let searchText = document.getElementById("searchbar").value.trim();
-    console.log(searchText);
-
     let selectedFilter = document.getElementById("filters").value;
-
     let selectedStatus = document.getElementById("status").value;
-
     let filter = filterOptions[selectedFilter].column;
-    console.log(filter);
-
     let columns = Object.values(filterOptions).map(option => option.column).join(", ");
-    console.log(columns);
 
     let query = supabase.from("Video Data").select(columns).ilike(filter, `%${searchText}%`);
+
+    if (selectedStatus !== "All") {
+        query.eq("status", selectedStatus);
+    }
 
     const { data, error } = await query;
 
@@ -94,13 +91,7 @@ async function searchVideos() {
     if (error) {
         console.error("Search Failure:", error);
     } else {
-        console.log(data);
-
-        if (selectedStatus === "All") {
             videos = data.map(row => new Video(row));
-        } else {
-            videos = data.filter(row => row.status === selectedStatus).map(row => new Video(row));
-        }
     }
     console.log(videos);
 }
