@@ -78,7 +78,11 @@ async function searchVideos() {
     let filter = filterOptions[selectedFilter].column;
     let columns = Object.values(filterOptions).map(option => option.column).join(", ");
 
-    let query = supabase.from("Video Data").select(columns).ilike(filter, `%${searchText}%`);
+    let query = supabase.from("Video Data").select(columns);
+
+    if (selectedStatus !== "") {
+        query.ilike(filter, `%${searchText}%`);
+    }
 
     if (selectedStatus !== "All") {
         query.eq("status", selectedStatus);
