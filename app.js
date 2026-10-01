@@ -74,8 +74,21 @@ searchbar.addEventListener("submit", event => {
 function displayResults(videos) {
     let results = document.getElementById("results");
 
-    let resultContainers = videos => {
-        results.appendChild();
+    let appendToGrid = htmlContent => {
+        results.insertAdjacentHTML("beforeend", htmlContent);
+    }
+
+    for (let video of videos) {
+        appendToGrid(`
+            <div class="resultContainer">
+                <h1>${video.title}</h1>
+                <div class="metadata">
+                     <h2>${video.courseCode}</h2>
+                     <h2>${video.status}</h2>
+                     <h2>${video.kalturaID}</h2>
+                     <h2>${video.department}</h2>
+                </div>
+            </div>`);
     }
 }
 
