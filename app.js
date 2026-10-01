@@ -10,7 +10,7 @@ const filterOptions = {
     status: {
         label: "Status",
         column: "status",
-        type: "exact"
+        type: "text"
     },
     notes: {
         label: "Notes",
@@ -77,6 +77,8 @@ async function searchVideos() {
 
     let selectedFilter = document.getElementById("filters").value;
 
+    let selectedStatus = document.getElementById("status").value;
+
     let filter = filterOptions[selectedFilter].column;
     console.log(filter);
 
@@ -87,12 +89,18 @@ async function searchVideos() {
 
     const { data, error } = await query;
 
+    let videos;
+
     if (error) {
         console.error("Search Failure:", error);
-        return;
     } else {
         console.log(data);
-        const videos = data.map(row => new Video(row));
-        console.log(videos);
+
+        if (selectedStatus === "All") {
+            videos = data.map(row => new Video(row));
+        } else {
+            videos = data.filter(row => row.status === selectedStatus).map(row => new Video(row));
+        }
     }
+    console.log(videos);
 }

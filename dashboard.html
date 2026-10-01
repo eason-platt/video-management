@@ -24,10 +24,22 @@
         <label for="searchbar"></label><input id="searchbar" type="search" placeholder="Search Videos">
     </form>
 
+    <form id="status-form">
+        <label for="status"></label><select name="status" id="status">
+            <option value="All">All</option>
+            <option value="Kaltura Upload">Kaltura Upload</option>
+            <option value="Embed Queue">Embed Queue</option>
+            <option value="File Creation">File Creation</option>
+            <option value="Transcript Claim">Transcript Claim</option>
+            <option value="Caption Queue">Caption Queue</option>
+            <option value="Complete">Complete</option>
+            <option value="Problems">Problems</option>
+        </select>
+    </form>
+
     <form id="filter-form">
         <label for="filters"></label><select name="filters" id="filters">
             <option value="title">Title</option>
-            <option value="status">Status</option>
             <option value="notes">Notes</option>
             <option value="kalturaID">Kaltura ID</option>
             <option value="courseCode">Course Code</option>
