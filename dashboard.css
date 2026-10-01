@@ -13,6 +13,11 @@ body {
     font-family: var(--main-font);
 }
 
+#results {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
 #search-buttons {
     display: flex;
     gap: 20px;
@@ -20,4 +25,16 @@ body {
 
 .modal.hidden {
     display: none;
+}
+
+@media screen and (min-width: 700px) {
+    #results {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (min-width: 1000px) {
+    #results {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }

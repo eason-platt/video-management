@@ -71,6 +71,14 @@ searchbar.addEventListener("submit", event => {
     searchVideos();
 })
 
+function displayResults(videos) {
+    let results = document.getElementById("results");
+
+    let resultContainers = videos => {
+        results.appendChild();
+    }
+}
+
 async function searchVideos() {
     let searchText = document.getElementById("searchbar").value.trim();
     let selectedFilter = document.getElementById("filters").value;
@@ -98,4 +106,6 @@ async function searchVideos() {
             videos = data.map(row => new Video(row));
     }
     console.log(videos);
+
+    displayResults(videos);
 }
