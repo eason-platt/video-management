@@ -71,6 +71,16 @@ searchbar.addEventListener("submit", event => {
     searchVideos();
 })
 
+let modal = document.getElementById("videoModal");
+
+function compileResults(results) {
+    let result = document.getElementsByClassName("resultContainer");
+
+    result.addEventListener("click", () => {
+        console.log(result);
+    })
+}
+
 function displayResults(videos) {
     let results = document.getElementById("results");
 

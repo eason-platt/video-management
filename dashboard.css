@@ -28,6 +28,19 @@ header {
 
 #search-buttons {
     display: flex;
+    justify-content: center;
+    height: 50px;
+    width: 90%;
+}
+
+#searchbar {
+    flex-grow: 1;
+    height: 100%;
+
+}
+
+#filter-buttons {
+    display: flex;
     gap: 20px;
     justify-content: center;
 }
@@ -50,6 +63,10 @@ header {
 .metadata {
     display: flex;
     gap: 15px;
+}
+
+.modal {
+    z-index: 999;
 }
 
 .modal.hidden {

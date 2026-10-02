@@ -18,41 +18,43 @@
     <a href="?page=userDashboard">User Dashboard</a>
 </nav>
 <header>
-    <h1>Video Database Searchbar</h1>
+    <h1>Video Database</h1>
 </header>
 
 <div id="search-buttons">
     <form id="searchbar-form">
         <label for="searchbar"></label><input id="searchbar" type="search" placeholder="Search Videos">
     </form>
+</div>
 
+<div id="filter-buttons">
     <form id="status-form">
         <label for="status"></label><select name="status" id="status">
-            <option value="All">All</option>
-            <option value="Kaltura Upload">Kaltura Upload</option>
-            <option value="Embed Queue">Embed Queue</option>
-            <option value="File Creation">File Creation</option>
-            <option value="Transcript Claim">Transcript Claim</option>
-            <option value="Caption Queue">Caption Queue</option>
-            <option value="Complete">Complete</option>
-            <option value="Problems">Problems</option>
-        </select>
+        <option value="All">All</option>
+        <option value="Kaltura Upload">Kaltura Upload</option>
+        <option value="Embed Queue">Embed Queue</option>
+        <option value="File Creation">File Creation</option>
+        <option value="Transcript Claim">Transcript Claim</option>
+        <option value="Caption Queue">Caption Queue</option>
+        <option value="Complete">Complete</option>
+        <option value="Problems">Problems</option>
+    </select>
     </form>
 
     <form id="filter-form">
         <label for="filters"></label><select name="filters" id="filters">
-            <option value="title">Title</option>
-            <option value="notes">Notes</option>
-            <option value="kalturaID">Kaltura ID</option>
-            <option value="courseCode">Course Code</option>
-            <option value="department">Department</option>
-            <option value="designer">Designer</option>
-            <option value="originalLink">Original Link</option>
-            <option value="canvasLink">Canvas Link</option>
-            <option value="kalturaLink">Kaltura Link</option>
-            <option value="transcriptEditLink">Transcript Edit Link</option>
-            <option value="transcriptPublishLink">Transcript Publish Link</option>
-        </select>
+        <option value="title">Title</option>
+        <option value="notes">Notes</option>
+        <option value="kalturaID">Kaltura ID</option>
+        <option value="courseCode">Course Code</option>
+        <option value="department">Department</option>
+        <option value="designer">Designer</option>
+        <option value="originalLink">Original Link</option>
+        <option value="canvasLink">Canvas Link</option>
+        <option value="kalturaLink">Kaltura Link</option>
+        <option value="transcriptEditLink">Transcript Edit Link</option>
+        <option value="transcriptPublishLink">Transcript Publish Link</option>
+    </select>
     </form>
 </div>
 
