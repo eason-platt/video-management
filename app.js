@@ -74,6 +74,8 @@ searchbar.addEventListener("submit", event => {
 function displayResults(videos) {
     let results = document.getElementById("results");
 
+    results.replaceChildren();
+
     let appendToGrid = htmlContent => {
         results.insertAdjacentHTML("beforeend", htmlContent);
     }
