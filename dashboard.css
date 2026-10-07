@@ -67,6 +67,9 @@ header {
 
 .modal {
     z-index: 999;
+    background-color: lightgrey;
+    width: 80%;
+
 }
 
 .modal.hidden {

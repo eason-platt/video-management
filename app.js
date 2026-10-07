@@ -101,7 +101,18 @@ function displayResults(videos) {
                      <p>${video.department}</p>
                 </div>
             </button>`);
+
+        const button = results.lastElementChild;
+
+        button.addEventListener("click", () => {
+            document.getElementById("videoDetails").textContent = video.title;
+            modal.classList.remove("hidden");
+        });
     }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+        modal.classList.add("hidden");
+    })
 }
 
 async function searchVideos() {
