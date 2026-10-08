@@ -73,14 +73,6 @@ searchbar.addEventListener("submit", event => {
 
 let modal = document.getElementById("videoModal");
 
-function compileResults(results) {
-    let result = document.getElementsByClassName("resultContainer");
-
-    result.addEventListener("click", () => {
-        console.log(result);
-    })
-}
-
 function displayResults(videos) {
     let results = document.getElementById("results");
 
@@ -105,7 +97,14 @@ function displayResults(videos) {
         const button = results.lastElementChild;
 
         button.addEventListener("click", () => {
-            document.getElementById("videoDetails").textContent = video.title;
+            let videoDetails = document.getElementById("videoDetails");
+            videoDetails.replaceChildren();
+
+            for (let [attribute, value] of Object.entries(video)) {
+                const line = document.createElement("p");
+                line.textContent = `${attribute}: ${value}`;
+                videoDetails.append(line);
+            }
             modal.classList.remove("hidden");
         });
     }
@@ -124,7 +123,7 @@ async function searchVideos() {
 
     let query = supabase.from("Video Data").select(columns);
 
-    if (selectedStatus !== "") {
+    if (searchText !== "") {
         query.ilike(filter, `%${searchText}%`);
     }
 

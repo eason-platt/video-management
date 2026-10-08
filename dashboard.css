@@ -76,7 +76,10 @@ header {
     height: 100%;
     max-width: 1000px;
     max-height: 90vh;
-
+    border-radius: 15px;
+    padding: 10px;
+    overflow-y: scroll;
+    box-sizing: border-box;
 }
 
 .modal.hidden {
