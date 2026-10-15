@@ -73,7 +73,7 @@ class EmbedCode {
 
     build() {
         return `<iframe
-            type="test/javascript"
+            type="text/javascript"
             src='https://cdnapisec.kaltura.com/p/1157612/embedPlaykitJs/uiconf_id/${this.uiconfID}?iframeembed=true&entry_id=${this.kalturaID}'
             style="width: ${this.width}px; height: ${this.height}px;"
             allowfullscreen webkitallowfullscreen mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *" frameborder="0" 

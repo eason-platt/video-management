@@ -102,7 +102,9 @@ function displayResults(videos) {
 
             for (let [attribute, value] of Object.entries(video)) {
                 const line = document.createElement("p");
-                line.textContent = `${attribute}: ${value}`;
+                const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
+                    .replace(/^./, letter => letter.toUpperCase());
+                line.textContent = `${dataTitle}: ${value}`;
                 videoDetails.append(line);
             }
             modal.classList.remove("hidden");
@@ -121,7 +123,7 @@ async function searchVideos() {
     let filter = filterOptions[selectedFilter].column;
     let columns = Object.values(filterOptions).map(option => option.column).join(", ");
 
-    let query = supabase.from("Video Data").select(columns);
+    let query = supabase.from("Video Data").select("*");
 
     if (searchText !== "") {
         query.ilike(filter, `%${searchText}%`);
