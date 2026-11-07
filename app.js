@@ -98,16 +98,12 @@ function displayResults(videos) {
 
         button.addEventListener("click", () => {
             let videoDetails = document.getElementById("videoDetails");
-            videoDetails.replaceChildren();
-
-            for (let [attribute, value] of Object.entries(video)) {
-                const line = document.createElement("p");
-                const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
-                    .replace(/^./, letter => letter.toUpperCase());
-                line.textContent = `${dataTitle}: ${value}`;
-                videoDetails.append(line);
-            }
+            switchMode("view", video, videoDetails);
             modal.classList.remove("hidden");
+
+            document.getElementById("editModal").addEventListener("click", () => {
+                switchMode("edit", video, videoDetails);
+            })
         });
     }
 
@@ -145,4 +141,36 @@ async function searchVideos() {
     console.log(videos);
 
     displayResults(videos);
+}
+
+function switchMode (mode, video, videoDetails) {
+    videoDetails.replaceChildren();
+    if (mode === "edit") {
+        for (let [attribute, value] of Object.entries(video)) {
+            const line = document.createElement(elementType);
+
+            if (mode === "edit") {
+                line.type = "text";
+            }
+
+            const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
+                .replace(/^./, letter => letter.toUpperCase());
+            line.textContent = `${dataTitle}: ${value}`;
+            videoDetails.append(line);
+        }
+    } else {
+
+        for (let [attribute, value] of Object.entries(video)) {
+            const line = document.createElement("p");
+
+            if (mode === "edit") {
+                line.type = "text";
+            }
+
+            const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
+                .replace(/^./, letter => letter.toUpperCase());
+            line.textContent = `${dataTitle}: ${value}`;
+            videoDetails.append(line);
+        }
+    }
 }
