@@ -104,6 +104,10 @@ function displayResults(videos) {
             document.getElementById("editModal").addEventListener("click", () => {
                 switchMode("edit", video, videoDetails);
             })
+
+            document.getElementById("saveModal").addEventListener("click", () => {
+                switchMode("save", video, videoDetails);
+            })
         });
     }
 
@@ -145,32 +149,39 @@ async function searchVideos() {
 
 function switchMode (mode, video, videoDetails) {
     videoDetails.replaceChildren();
-    if (mode === "edit") {
-        for (let [attribute, value] of Object.entries(video)) {
-            const line = document.createElement(elementType);
 
-            if (mode === "edit") {
-                line.type = "text";
-            }
+    for (let [attribute, value] of Object.entries(video)) {
+        const row = document.createElement("div");
+        const label = document.createElement("label");
+        const fieldId = `video-${attribute}`;
 
-            const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
-                .replace(/^./, letter => letter.toUpperCase());
-            line.textContent = `${dataTitle}: ${value}`;
-            videoDetails.append(line);
+        label.htmlFor = fieldId;
+        label.textContent = attribute
+            .replace(/([a-z])([A-Z])/g, "$1 $2")
+            .replace(/^./, letter => letter.toUpperCase());
+
+        if (mode === "edit" && attribute !== "id") {
+            const input = document.createElement("input");
+            input.id = fieldId;
+            input.name = attribute;
+            input.type = "text";
+            input.value = value ?? "";
+
+            row.append(label, input);
         }
-    } else {
 
-        for (let [attribute, value] of Object.entries(video)) {
-            const line = document.createElement("p");
+            for (let [attribute, value] of Object.entries(video)) {
+                const line = document.createElement("p");
 
-            if (mode === "edit") {
-                line.type = "text";
+                if (mode === "edit") {
+                    line.type = "text";
+                }
+
+                const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
+                    .replace(/^./, letter => letter.toUpperCase());
+                line.textContent = `${dataTitle}: ${value}`;
+                videoDetails.append(line);
             }
-
-            const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
-                .replace(/^./, letter => letter.toUpperCase());
-            line.textContent = `${dataTitle}: ${value}`;
-            videoDetails.append(line);
         }
     }
 }
