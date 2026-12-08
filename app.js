@@ -1,5 +1,5 @@
-import { supabase } from "./client.js";
-import { Video } from "./config.js";
+import {supabase} from "./client.js";
+import {Video} from "./config.js";
 
 const filterOptions = {
     title: {
@@ -106,7 +106,9 @@ function displayResults(videos) {
             })
 
             document.getElementById("saveModal").addEventListener("click", () => {
-                switchMode("save", video, videoDetails);
+                if (checkEdits(video, videoDetails)) {
+                    saveVideo(video, videoDetails);
+                }
             })
         });
     }
@@ -133,21 +135,21 @@ async function searchVideos() {
         query.eq("status", selectedStatus);
     }
 
-    const { data, error } = await query;
+    const {data, error} = await query;
 
     let videos;
 
     if (error) {
         console.error("Search Failure:", error);
     } else {
-            videos = data.map(row => new Video(row));
+        videos = data.map(row => new Video(row));
     }
     console.log(videos);
 
     displayResults(videos);
 }
 
-function switchMode (mode, video, videoDetails) {
+function switchMode(mode, video, videoDetails) {
     videoDetails.replaceChildren();
 
     for (let [attribute, value] of Object.entries(video)) {
@@ -156,9 +158,9 @@ function switchMode (mode, video, videoDetails) {
         const fieldId = `video-${attribute}`;
 
         label.htmlFor = fieldId;
-        label.textContent = attribute
+        label.textContent = `${attribute
             .replace(/([a-z])([A-Z])/g, "$1 $2")
-            .replace(/^./, letter => letter.toUpperCase());
+            .replace(/^./, letter => letter.toUpperCase())}: `;
 
         if (mode === "edit" && attribute !== "id") {
             const input = document.createElement("input");
@@ -168,20 +170,32 @@ function switchMode (mode, video, videoDetails) {
             input.value = value ?? "";
 
             row.append(label, input);
+        } else {
+            const displayedValue = document.createElement("span");
+            displayedValue.id = fieldId;
+            displayedValue.textContent = value ?? "";
+
+            row.append(label, displayedValue);
         }
-
-            for (let [attribute, value] of Object.entries(video)) {
-                const line = document.createElement("p");
-
-                if (mode === "edit") {
-                    line.type = "text";
-                }
-
-                const dataTitle = attribute.replace(/([a-z])([A-Z])/g, "$1 $2")
-                    .replace(/^./, letter => letter.toUpperCase());
-                line.textContent = `${dataTitle}: ${value}`;
-                videoDetails.append(line);
-            }
-        }
+        videoDetails.append(row);
     }
+}
+
+async function saveVideo(video, videoDetails) {
+
+}
+
+function checkEdits(video, videoDetails) {
+    const changes = {};
+
+    for (let input of videoDetails.querySelectorAll("input[name]")) {
+       const field = input.name;
+
+       const originalValue = video[field];
+       if (input.value !== originalValue) {
+           changes[field] = input.value;
+       }
+    }
+
+    return changes;
 }
