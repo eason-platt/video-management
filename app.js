@@ -66,9 +66,9 @@ const filterOptions = {
 
 let searchbar = document.getElementById("searchbar-form");
 
-searchbar.addEventListener("submit", event => {
-    event.preventDefault();
-    searchVideos();
+searchbar.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    await searchVideos();
 })
 
 let modal = document.getElementById("videoModal");
@@ -105,9 +105,9 @@ function displayResults(videos) {
                 switchMode("edit", video, videoDetails);
             })
 
-            document.getElementById("saveModal").addEventListener("click", () => {
+            document.getElementById("saveModal").addEventListener("click", async () => {
                 if (checkEdits(video, videoDetails)) {
-                    saveVideo(video, videoDetails);
+                   await saveVideo(video.id, videoDetails);
                 }
             })
         });
@@ -181,8 +181,16 @@ function switchMode(mode, video, videoDetails) {
     }
 }
 
-async function saveVideo(video, videoDetails) {
+async function saveVideo(videoID, changes) {
+    const { data, error } = await supabase
+        .from("Video Data")
+        .update({ changes })
+        .eq("id", videoID)
+        .select()
+        .single();
 
+    if (error) throw error;
+    return data;
 }
 
 function checkEdits(video, videoDetails) {
@@ -191,7 +199,7 @@ function checkEdits(video, videoDetails) {
     for (let input of videoDetails.querySelectorAll("input[name]")) {
        const field = input.name;
 
-       const originalValue = video[field];
+       const originalValue = video[field] ?? "";
        if (input.value !== originalValue) {
            changes[field] = input.value;
        }
