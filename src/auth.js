@@ -7,7 +7,7 @@ if (googleLoginButton) {
         const { data, error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
-                redirectTo: new URL("./dashboard.html", window.location.href).href,
+                redirectTo: new URL("./index.html", window.location.href).href,
                 queryParams: {
                     hd: 'byui.edu'
                 }

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap');
+
 :root {
     --heading-font: "Red Hat Display", sans-serif;
     --main-font: "Red Hat Text", sans-serif;
@@ -13,14 +15,26 @@ body {
     font-family: var(--main-font);
 }
 
+main {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+}
+
 header {
     display: flex;
     justify-content: center;
+    grid-column: 2;
+    justify-items: center;
+}
+
+#create-video {
+    grid-column: 3;
 }
 
 #results {
     margin: 0 auto;
     max-width: 93rem;
+    grid-column: 2;
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px 10px;
@@ -31,17 +45,14 @@ header {
     justify-content: center;
     height: 50px;
     width: 90%;
-}
-
-#searchbar {
-    flex-grow: 1;
-    height: 100%;
+    grid-column: 2;
 }
 
 #filter-buttons {
     display: flex;
     gap: 20px;
     justify-content: center;
+    grid-column: 2;
 }
 
 .resultContainer {

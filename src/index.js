@@ -65,13 +65,35 @@ const filterOptions = {
 };
 
 let searchbar = document.getElementById("searchbar-form");
+const modal = document.getElementById("videoModal");
+const videoDetails = document.getElementById("videoDetails");
+let selectedVideo = null;
 
 searchbar.addEventListener("submit", async (e) => {
     e.preventDefault();
     await searchVideos();
-})
+});
 
-let modal = document.getElementById("videoModal");
+document.getElementById("editModal").addEventListener("click", () => {
+    if (selectedVideo) {
+        switchMode("edit", selectedVideo, videoDetails);
+    }
+});
+
+document.getElementById("saveModal").addEventListener("click", async () => {
+    if (checkEdits(selectedVideo, videoDetails)) {
+        await saveVideo(selectedVideo.id, videoDetails);
+    }
+});
+
+document.getElementById("closeModal").addEventListener("click", () => {
+    modal.classList.add("hidden");
+});
+
+document.getElementById("create-video").addEventListener("click", async () => {
+    selectedVideo = videoMaker(videoDetails);
+    await createVideo(selectedVideo, videoDetails);
+});
 
 function displayResults(videos) {
     let results = document.getElementById("results");
@@ -97,25 +119,11 @@ function displayResults(videos) {
         const button = results.lastElementChild;
 
         button.addEventListener("click", () => {
-            let videoDetails = document.getElementById("videoDetails");
+            selectedVideo = video;
             switchMode("view", video, videoDetails);
             modal.classList.remove("hidden");
-
-            document.getElementById("editModal").addEventListener("click", () => {
-                switchMode("edit", video, videoDetails);
-            })
-
-            document.getElementById("saveModal").addEventListener("click", async () => {
-                if (checkEdits(video, videoDetails)) {
-                   await saveVideo(video.id, videoDetails);
-                }
-            })
         });
     }
-
-    document.getElementById("closeModal").addEventListener("click", () => {
-        modal.classList.add("hidden");
-    })
 }
 
 async function searchVideos() {
@@ -206,4 +214,13 @@ function checkEdits(video, videoDetails) {
     }
 
     return changes;
+}
+
+function videoMaker(videoDetails) {
+    return new Video();
+}
+
+async function createVideo(video, videoDetails) {
+    const { data, error } = await supabase
+        .from("Video Data");
 }

@@ -4,22 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Management</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-            href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap"
-            rel="stylesheet">
     <link rel="stylesheet" href="dashboard.css">
-    <script src="auth.js" type="module" defer></script>
-    <script src="app.js" type="module" defer></script>
+    <script src="../src/auth.js" type="module" defer></script>
+    <script src="../src/index.js" type="module" defer></script>
 </head>
 <body>
 <nav>
-    <a href="?page=userDashboard">User Dashboard</a>
+    <a href="?page=userDashboard">User Dashboard</a> <!-- Future user dashboard will be added here -->
 </nav>
+
+<main>
 <header>
     <h1>Video Database</h1>
 </header>
+
+<button id="create-video">+Video</button>
 
 <div id="search-buttons">
     <form id="searchbar-form">
@@ -58,8 +57,6 @@
     </form>
 </div>
 
-<hr>
-
 <div id="results"></div>
 
 <div id="videoModal" class="modal hidden">
@@ -68,5 +65,6 @@
     <button id="closeModal" type="button">Close</button>
     <div id="videoDetails"></div>
 </div>
+</main>
 </body>
 </html>
