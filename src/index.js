@@ -81,8 +81,16 @@ document.getElementById("editModal").addEventListener("click", () => {
 });
 
 document.getElementById("saveModal").addEventListener("click", async () => {
-    if (checkEdits(selectedVideo, videoDetails)) {
-        await saveVideo(selectedVideo.id, videoDetails);
+    const video = selectedVideo;
+    if(!video) return;
+
+    const changes = checkEdits(video, videoDetails)
+    if (Object.keys(changes).length === 0) return;
+
+    try {
+        await saveVideo(video.id, changes);
+    } catch (error) {
+        console.error(error);
     }
 });
 
@@ -192,7 +200,7 @@ function switchMode(mode, video, videoDetails) {
 async function saveVideo(videoID, changes) {
     const { data, error } = await supabase
         .from("Video Data")
-        .update({ changes })
+        .update(changes)
         .eq("id", videoID)
         .select()
         .single();
@@ -220,7 +228,6 @@ function videoMaker(videoDetails) {
     return new Video();
 }
 
-async function createVideo(video, videoDetails) {
-    const { data, error } = await supabase
-        .from("Video Data");
+async function createVideo(video) {
+    const { data, error } = await supabase;
 }

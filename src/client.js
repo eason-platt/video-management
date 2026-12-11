@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.117.0';
 
 export const supabase = createClient(
     'https://mggzugjliwjmthkwzhqk.supabase.co',
